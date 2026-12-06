@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Growth of Agriculture | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p strong { font-weight: 700; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+    .notes-box .gap { text-indent: 0; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>The Growth of Agriculture</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="v b2" data-word="agriculture">Agriculture</span> is the art and science of <span class="v b1" data-word="cultivating">cultivating</span> the soil, growing <span class="v b1" data-word="crops">crops</span> and <span class="v b1" data-word="raising">raising</span> <span class="v b1" data-word="livestock">livestock</span>. It includes the preparation of plant and animal products for people to use and their <span class="v b2" data-word="distribution">distribution</span> to markets.</p>
+        <p>Before agriculture became <span class="v b2" data-word="widespread">widespread</span>, <span class="v b2" data-word="prehistoric">prehistoric</span> people spent most of their lives <span class="v b1" data-word="hunting">hunting</span> animals and <span class="v b1" data-word="gathering">gathering</span> wild plants. Then, about 11,500 years ago, people <span class="v b2" data-word="gradually">gradually</span> learned how to cultivate plants for food use and <span class="v b2" data-word="settled down">settled down</span> to a life based on farming. <span class="v b2" data-word="scholars">Scholars</span> are unsure why this <span class="v b2" data-word="shift">shift</span> to farming <span class="v b2" data-word="took place">took place</span>, but it may have <span class="v b2" data-word="occurred">occurred</span> because of climate change. The earliest crop was most likely to have been rice, corn, or similar types of <span class="v b1" data-word="cereals">cereals</span>. At around the same time, people also began <span class="v b2" data-word="herding">herding</span> and <span class="v b2" data-word="breeding">breeding</span> animals. Sheep and goats were probably <span class="v b2" data-word="domesticated">domesticated</span> first, followed by <span class="v b1" data-word="cattle">cattle</span> and pigs. <span class="v b2" data-word="eventually">Eventually</span>, people started keeping animals such as <span class="v b2" data-word="oxen">oxen</span> for <span class="v b2" data-word="ploughing">ploughing</span> and transportation.</p>
+        <p>Agriculture <span class="v b2" data-word="enabled">enabled</span> people to produce a <span class="v b2" data-word="surplus">surplus</span> of food, which could be eaten when crops failed or <span class="v b2" data-word="swapped">swapped</span> for other goods. This <span class="v b2" data-word="exchange">exchange</span> of goods was how trade began, and this, <span class="v b2" data-word="in turn">in turn</span>, allowed people to work at other tasks unrelated to farming. Agriculture also kept formerly <span class="v b2" data-word="nomadic">nomadic</span> people near their <span class="v b1" data-word="fields">fields</span> and led to the <span class="v b2" data-word="establishment">establishment</span> of <span class="v b2" data-word="permanent">permanent</span> villages, which became linked through trade. This development was so successful in some areas that cities <span class="v b2" data-word="emerged">emerged</span>, and <span class="v b2" data-word="entire">entire</span> <span class="v b2" data-word="civilisations">civilisations</span> <span class="v b2" data-word="arose">arose</span>. The earliest of these developed near the Tigris and Euphrates rivers in Mesopotamia – now Iraq – and along the River Nile in Egypt, eventually spreading to Europe, Asia, and beyond. For thousands of years, agricultural development was very slow. Farmers cultivated small <span class="v b1" data-word="plots">plots</span> of land by hand using axes to clear away trees and sticks to break up and till the soil. However, over time, improved farming <span class="v b1" data-word="tools">tools</span> of <span class="v b1" data-word="bone">bone</span>, <span class="v b1" data-word="stone">stone</span>, <span class="v b1" data-word="bronze">bronze</span>, and <span class="v b1" data-word="iron">iron</span> were developed. Around 7,500 years ago, farmers in Mesopotamia developed simple <span class="v b2" data-word="irrigation">irrigation</span> systems. By <span class="v b2" data-word="channeling">channeling</span> <span class="v b1" data-word="water">water</span> from <span class="v b1" data-word="streams">streams</span> onto their fields, farmers were able to <span class="v b2" data-word="settle">settle</span> in areas once thought to be unsuited to agriculture. In Mesopotamia and later in Egypt, people organized themselves and worked together to build <span class="v b2" data-word="large-scale irrigation systems">large-scale irrigation systems</span>. As the Roman Empire expanded, the Romans <span class="v b2" data-word="adopted">adopted</span> the best agricultural practices from the people they <span class="v b2" data-word="conquered">conquered</span>. They even wrote <span class="v b2" data-word="manuals">manuals</span> describing farming techniques they had observed in regions such as Africa, Asia, and Europe. To <span class="v b2" data-word="preserve">preserve</span> soil <span class="v b2" data-word="fertility">fertility</span>, they sometimes left land unplanted – a practice known as leaving fields <span class="v b2" data-word="fallow">fallow</span>. By 2,000 years ago, much of the Earth's population had become dependent on agriculture.</p>
+        <p>In <span class="v b2" data-word="medieval">medieval</span> times, European farmers adopted an open-field system of planting in which one field would be planted in spring, and another in autumn. And one would be left unplanted, or fallow. This system preserved nutrients in the soil, increasing crop production. Later in the 15th and 16th centuries, explorers travelling to Africa, Asia, and the Americas began to introduce new <span class="v b2" data-word="varieties">varieties</span> of plants into Europe. From the Americas, for example, they brought back agricultural products such as potatoes, tomatoes, <span class="v b1" data-word="maize">maize</span> and beans, which eventually became <span class="v b2" data-word="staple">staple</span> crops and an <span class="v b2" data-word="integral">integral</span> part of the European diet.</p>
+        <p>A period of <span class="v b2" data-word="major">major</span> agricultural development began in the early 1700s for Great Britain and northern Europe. One of the most important of these developments was the <span class="v b2" data-word="horse-drawn seed drill">horse-drawn seed drill</span>, invented in England by Jethro Tull. Until that time, farmers <span class="v b1" data-word="sowed">sowed</span> seeds by hand. Tull's invention made rows of <span class="v b1" data-word="holes">holes</span> for the seeds and <span class="v b1" data-word="dropped">dropped</span> them into the holes, thus greatly improving the speed and <span class="v b2" data-word="efficiency">efficiency</span> of the process. By the end of the 18th century, <span class="v b2" data-word="seed drilling">seed drilling</span> was widely practiced in many countries across Europe.</p>
+        <p>Along with new machines, there were several other important advances in farming methods. By <span class="v b2" data-word="selectively">selectively</span> breeding their livestock – deliberately breeding animals with a certain combination of <span class="v b2" data-word="desirable qualities">desirable qualities</span> from chosen parent animals – farmers increased both the size of their <span class="v b2" data-word="herds">herds</span> and the productivity of their <span class="v b1" data-word="livestock">livestock</span>. An early example of this is the Leicester sheep, an animal selectively bred in England for its quality meat and long, <span class="v b2" data-word="coarse">coarse</span> wool. Then, in Austria in 1866, a <span class="v b1" data-word="monk">monk</span> and science teacher by the name of Gregor Mendel published his studies of <span class="v c1" data-word="heredity">heredity</span>, which were the first to show how <span class="v b2" data-word="traits">traits</span> are passed from one generation of plants to the next. Mendel is widely recognised as the founder of the science of <span class="v b2" data-word="genetics">genetics</span>, and his experiments <span class="v c1" data-word="paved the way for">paved the way for</span> the selective breeding of plants and the improvement of crops through genetics.</p>
+        <p>Another major agricultural <span class="v c1" data-word="breakthrough">breakthrough</span> came from the field of chemistry. For thousands of years, farmers had relied on natural <span class="v b2" data-word="fertiliser">fertiliser</span> – materials such as animal or bird waste, wood ash, or ground bones to <span class="v b2" data-word="replenish">replenish</span> or increase nutrients in the soil. Then, in the early 1800s, scientists discovered which elements were most essential to plant growth: nitrogen, phosphorus, and potassium. This led to the <span class="v b2" data-word="manufacture">manufacture</span> of chemical fertilisers based on nitrates and phosphates, which greatly increased crop yields. With the population of Europe doubling during the 1800s – from around 200 million at the beginning of the century to around 400 million mouths to feed at its end – farming had finally become big business.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: ["hunting"], q2: ["cereals"], q3: ["surplus"], q4: ["civilisations", "civilizations"],
+        q5: ["tools"], q6: ["water"], q7: ["2000"],
+        q8: "FALSE", q9: "FALSE", q10: "TRUE", q11: "NOT GIVEN", q12: "TRUE", q13: "NOT GIVEN"
+    };
+    const ANS_DISPLAY = { 7: "2,000" };
+
+    const tfStatements = {
+        8: "The Romans adapted their own farming methods for use in Africa and Asia.",
+        9: "The medieval open-field system increased food production by allowing European farmers to have crops growing continuously in all their fields.",
+        10: "European eating habits changed as a result of international exploration in the 15th and 16th centuries.",
+        11: "During the 18th century, many European countries created their own versions of the seed drill.",
+        12: "Selective breeding methods helped European farmers to produce more animals.",
+        13: "Many farmers continued to use natural methods of fertilising their land, even after the development of chemical fertilisers."
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "people collected wild plants, and <b>went</b> ______ <b>to get meat</b>",
+            loc: "Đoạn 2, câu 1",
+            quote: "Before agriculture became widespread, prehistoric people spent most of their lives <b>hunting animals</b> and <b>gathering wild plants</b>.",
+            vi: "\"collected wild plants\" = \"gathering wild plants\". \"to get meat\" ứng với \"animals\" (bắt thú để lấy thịt). Cụm \"went ___\" cần V-ing: \"went hunting\" (đi săn). Đáp án: <b>hunting</b>.",
+            tip: "Cấu trúc go + V-ing chỉ hoạt động: go hunting, go fishing. Không điền \"hunt\" hay \"animals\"."
+        },
+        2: {
+            kw: "people began growing crops, <b>probably</b> ______ <b>e.g. rice or corn</b>",
+            loc: "Đoạn 2, câu 4",
+            quote: "The earliest crop was <b>most likely</b> to have been rice, corn, or similar types of <b>cereals</b>.",
+            vi: "\"probably\" = \"most likely\". \"e.g. rice or corn\" cho thấy chỗ trống là nhóm cây gồm lúa gạo và ngô: <b>cereals</b> (ngũ cốc).",
+            tip: "Không điền \"rice\" vì rice đã có sẵn sau \"e.g.\". Chỗ trống cần từ chỉ cả nhóm."
+        },
+        3: {
+            kw: "<b>creation of a</b> ______ led to the <b>exchange of goods</b>",
+            loc: "Đoạn 3, câu 1 và câu 2",
+            quote: "Agriculture enabled people to <b>produce a surplus of food</b>, which could be eaten when crops failed or <b>swapped for other goods</b>. This exchange of goods was how trade began...",
+            vi: "\"creation\" = \"produce\". \"exchange of goods\" = \"swapped for other goods\". Thứ được tạo ra là lương thực dư thừa: <b>surplus</b>.",
+            tip: "Mạo từ \"a\" trước chỗ trống cho thấy cần một danh từ số ít, và \"a surplus\" khớp với bài."
+        },
+        4: {
+            kw: "the emergence of cities and the <b>growth of</b> ______",
+            loc: "Đoạn 3, câu 4",
+            quote: "This development was so successful in some areas that <b>cities emerged</b>, and <b>entire civilisations arose</b>.",
+            vi: "\"emergence of cities\" = \"cities emerged\". \"growth of\" ứng với \"arose\" (hình thành, phát triển). Đáp án: <b>civilisations</b> (các nền văn minh).",
+            tip: "Viết số nhiều như trong bài. Cách viết kiểu Mỹ \"civilizations\" cũng được chấm đúng."
+        },
+        5: {
+            kw: "farmers <b>gradually</b> began using <b>better</b> ______ <b>made from different materials</b>",
+            loc: "Đoạn 3, câu 8",
+            quote: "However, <b>over time</b>, <b>improved farming tools</b> of <b>bone, stone, bronze, and iron</b> were developed.",
+            vi: "\"gradually\" = \"over time\". \"better\" = \"improved\". \"made from different materials\" ứng với xương, đá, đồng thau và sắt. Đáp án: <b>tools</b> (công cụ).",
+            tip: "Đừng điền tên một vật liệu như \"iron\". Đề đã nói \"made from different materials\", nên chỗ trống là thứ được làm ra."
+        },
+        6: {
+            kw: "systems of <b>providing fields with a supply of</b> ______ ... in Mesopotamia",
+            loc: "Đoạn 3, câu 9 và câu 10",
+            quote: "Around 7,500 years ago, farmers in Mesopotamia developed simple <b>irrigation systems</b>. By <b>channeling water</b> from streams <b>onto their fields</b>...",
+            vi: "\"systems of providing fields with a supply of ...\" chính là định nghĩa của \"irrigation systems\" (hệ thống thủy lợi). Câu sau nói rõ thứ được dẫn tới ruộng: <b>water</b> (nước).",
+            tip: "Không điền \"irrigation\": đó là tên hệ thống, còn chỗ trống hỏi thứ được cung cấp cho ruộng."
+        },
+        7: {
+            kw: "______ years ago, <b>a large proportion of people worldwide</b> had become <b>dependent on farming</b>",
+            loc: "Đoạn 3, câu cuối",
+            quote: "<b>By 2,000 years ago</b>, <b>much of the Earth's population</b> had become <b>dependent on agriculture</b>.",
+            vi: "\"a large proportion of people worldwide\" = \"much of the Earth's population\". \"dependent on farming\" = \"dependent on agriculture\". Đáp án: <b>2,000</b> (ghi 2000 cũng đúng).",
+            tip: "Đừng nhầm với 11,500 (lúc bắt đầu trồng trọt) hay 7,500 (lúc có thủy lợi)."
+        },
+        8: {
+            kw: "The Romans <b>adapted their own</b> farming methods <b>for use in Africa and Asia</b>.",
+            loc: "Đoạn 3, câu 12 và câu 13",
+            quote: "As the Roman Empire expanded, the Romans <b>adopted the best agricultural practices from the people they conquered</b>. They even wrote manuals describing farming techniques <b>they had observed in regions such as Africa, Asia</b>, and Europe.",
+            vi: "Bài nói người La Mã <b>học theo</b> cách canh tác của các dân tộc bị chinh phục, tức là kiến thức đi từ châu Phi, châu Á tới La Mã. Đề nói ngược lại: người La Mã mang phương pháp <b>của mình</b> sang dùng ở châu Phi và châu Á. Đáp án: <b>FALSE</b>.",
+            tip: "Bẫy kinh điển: \"adapt\" (điều chỉnh) và \"adopt\" (tiếp nhận) nhìn rất giống nhau. Đọc kỹ từng chữ và hướng của hành động."
+        },
+        9: {
+            kw: "open-field system ... crops growing <b>continuously in all their fields</b>",
+            loc: "Đoạn 4, câu 1 và câu 2",
+            quote: "...one field would be planted in spring, and another in autumn. And <b>one would be left unplanted, or fallow</b>. This system preserved nutrients in the soil, <b>increasing crop production</b>.",
+            vi: "Vế \"increased food production\" là đúng (\"increasing crop production\"). Nhưng hệ thống này luôn để <b>một ruộng bỏ hoang</b>, nên không thể có cây trồng liên tục trên <b>tất cả</b> các ruộng. Sản lượng tăng là nhờ giữ được chất dinh dưỡng trong đất. Đáp án: <b>FALSE</b>.",
+            tip: "Khi một nửa câu đúng còn nửa kia trái với bài, đáp án là FALSE, không phải TRUE."
+        },
+        10: {
+            kw: "European <b>eating habits changed</b> as a result of <b>international exploration</b>",
+            loc: "Đoạn 4, câu 3 và câu 4",
+            quote: "...<b>explorers travelling to Africa, Asia, and the Americas</b> began to introduce new varieties of plants into Europe. ... potatoes, tomatoes, maize and beans, which eventually became staple crops and <b>an integral part of the European diet</b>.",
+            vi: "\"international exploration\" ứng với các nhà thám hiểm tới châu Phi, châu Á và châu Mỹ. \"eating habits changed\" ứng với việc khoai tây, cà chua, ngô, đậu trở thành phần không thể thiếu trong bữa ăn của người châu Âu (\"European diet\"). Đáp án: <b>TRUE</b>.",
+            tip: "\"diet\" ở đây là chế độ ăn uống hằng ngày, không phải ăn kiêng."
+        },
+        11: {
+            kw: "many European countries <b>created their own versions</b> of the seed drill",
+            loc: "Đoạn 5, câu cuối",
+            quote: "By the end of the 18th century, <b>seed drilling was widely practiced in many countries across Europe</b>.",
+            vi: "Bài chỉ nói phương pháp gieo hạt bằng máy được <b>sử dụng</b> rộng rãi ở nhiều nước châu Âu. Bài không nói các nước này có <b>tự chế tạo phiên bản riêng</b> hay không. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "\"widely practiced\" (được dùng rộng rãi) khác với \"created their own versions\" (tự làm phiên bản riêng). Đừng suy luận thêm điều bài không viết."
+        },
+        12: {
+            kw: "Selective breeding methods helped European farmers to <b>produce more animals</b>.",
+            loc: "Đoạn 6, câu 2",
+            quote: "By <b>selectively breeding their livestock</b> ... farmers <b>increased both the size of their herds</b> and the productivity of their livestock.",
+            vi: "\"produce more animals\" = \"increased ... the size of their herds\" (tăng quy mô đàn gia súc). Đáp án: <b>TRUE</b>.",
+            tip: ""
+        },
+        13: {
+            kw: "Many farmers <b>continued to use natural methods</b> ... <b>even after</b> the development of chemical fertilisers.",
+            loc: "Đoạn 7",
+            quote: "For thousands of years, farmers <b>had relied on natural fertiliser</b> ... Then, in the early 1800s, scientists discovered which elements were most essential to plant growth ... This led to the manufacture of <b>chemical fertilisers</b> ..., which greatly increased crop yields.",
+            vi: "Bài chỉ nói nông dân dùng phân bón tự nhiên <b>trước</b> khi có phân hóa học, rồi phân hóa học làm tăng năng suất. Bài không nói nông dân có <b>tiếp tục</b> dùng phân tự nhiên <b>sau</b> đó hay không. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Thì quá khứ hoàn thành \"had relied on\" chỉ nói về giai đoạn trước. Không có thông tin về giai đoạn sau, nên chọn NOT GIVEN."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 7 ? 'gap' : 'tf';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.;:!?'"’]/g, '').replace(/(\d),(\d)/g, '$1$2');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'tf') return user[`q${n}`] === CORRECT[`q${n}`];
+        return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const yours = raw ? esc(raw) : "(bỏ trống)";
+        const key = CORRECT['q' + n];
+        const ans = ANS_DISPLAY[n] || (Array.isArray(key) ? key[0] : key);
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${yours}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = (n, w) => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${w ? `style="width:${w}px"` : ''} ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-gap">
+            <h2>Questions 1–7</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD AND/OR A NUMBER</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 1–7 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>Farming in the ancient world</h3>
+                <ul>
+                    <li>prehistoric times – people collected wild plants, and went ${gapInput(1)} to get meat</li>
+                    <li>11,500 years ago – people began growing crops, probably ${gapInput(2)} e.g. rice or corn, and started to domesticate various types of animals</li>
+                    <li>creation of a ${gapInput(3)} led to the exchange of goods and the beginnings of trade, which resulted in the emergence of cities and the growth of ${gapInput(4, 130)}</li>
+                    <li>farmers gradually began using better ${gapInput(5)} made from different materials</li>
+                    <li>systems of providing fields with a supply of ${gapInput(6)} were invented in Mesopotamia</li>
+                    <li>${gapInput(7)} years ago, a large proportion of people worldwide had become dependent on farming</li>
+                </ul>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 1–7</div>
+            ${[1, 2, 3, 4, 5, 6, 7].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-tf">
+            <h2>Questions 8–13</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in the reading passage?</p>
+                <p>In boxes 8–13 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 8; n <= 13; n++) {
+            const sel = user[`q${n}`];
+            html += `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${tfStatements[n]}</div>
+                <div class="tf-options">
+                    ${["TRUE", "FALSE", "NOT GIVEN"].map(v => `
+                    <label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${v}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+        }
+        html += `</div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Ô điền từ (1–7)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        // Radio (8–13)
+        for (let n = 8; n <= 13; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                document.querySelectorAll('.tf-item').forEach(it => it.classList.toggle('active', it.id === `q-${n}`));
+                updateNav();
+            }));
+        }
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'tf') {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        document.getElementById('gapExpTitle').classList.add('show');
+        document.querySelectorAll('.tf-item.active').forEach(it => it.classList.remove('active'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "agriculture", lvl: "b2", en: "The science or practice of farming", vn: "Nông nghiệp", syn: "farming, cultivation", ipa: "/ˈæɡrɪkʌltʃər/" },
+        { w: "cultivating", lvl: "b1", en: "Prepare and use land for crops", vn: "Trồng trọt", syn: "tilling", ipa: "/ˈkʌltɪveɪtɪŋ/" },
+        { w: "crops", lvl: "b1", en: "Plants grown for harvest", vn: "Cây trồng", syn: "harvests", ipa: "/krɒps/" },
+        { w: "raising", lvl: "b1", en: "Bringing up or caring for animals", vn: "Nuôi", syn: "breeding", ipa: "/ˈreɪzɪŋ/" },
+        { w: "livestock", lvl: "b1", en: "Farm animals kept for use", vn: "Vật nuôi", syn: "cattle", ipa: "/ˈlaɪvstɒk/" },
+        { w: "distribution", lvl: "b2", en: "Supplying goods", vn: "Phân phối", syn: "delivery", ipa: "/ˌdɪstrɪˈbjuːʃən/" },
+        { w: "widespread", lvl: "b2", en: "Found over a large area", vn: "Phổ biến rộng rãi", syn: "extensive", ipa: "/ˌwaɪdˈspred/" },
+        { w: "prehistoric", lvl: "b2", en: "Before written records", vn: "Tiền sử", syn: "ancient", ipa: "/ˌpriːhɪˈstɒrɪk/" },
+        { w: "hunting", lvl: "b1", en: "Chasing wild animals", vn: "Săn bắn", syn: "pursuing", ipa: "/ˈhʌntɪŋ/" },
+        { w: "gathering", lvl: "b1", en: "Collecting", vn: "Thu lượm", syn: "collecting", ipa: "/ˈɡæðərɪŋ/" },
+        { w: "gradually", lvl: "b2", en: "Slowly over time", vn: "Dần dần", syn: "step by step", ipa: "/ˈɡrædʒuəli/" },
+        { w: "settled down", lvl: "b2", en: "Began stable life", vn: "Định cư", syn: "established", ipa: "phrase" },
+        { w: "scholars", lvl: "b2", en: "Academic researchers", vn: "Học giả", syn: "academics", ipa: "/ˈskɒləz/" },
+        { w: "shift", lvl: "b2", en: "Change", vn: "Sự thay đổi", syn: "transition", ipa: "/ʃɪft/" },
+        { w: "took place", lvl: "b2", en: "Happened", vn: "Diễn ra", syn: "occurred", ipa: "phrase" },
+        { w: "occurred", lvl: "b2", en: "Happened", vn: "Xảy ra", syn: "happened", ipa: "/əˈkɜːd/" },
+        { w: "cereals", lvl: "b1", en: "Grass for grain", vn: "Ngũ cốc", syn: "grains", ipa: "/ˈsɪəriəlz/" },
+        { w: "herding", lvl: "b2", en: "Keeping groups of animals", vn: "Chăn dắt", syn: "tending", ipa: "/ˈhɜːdɪŋ/" },
+        { w: "breeding", lvl: "b2", en: "Producing offspring", vn: "Nhân giống", syn: "reproducing", ipa: "/ˈbriːdɪŋ/" },
+        { w: "domesticated", lvl: "b2", en: "Tamed", vn: "Thuần hóa", syn: "trained", ipa: "/dəˈmestɪkeɪtɪd/" },
+        { w: "cattle", lvl: "b1", en: "Cows and bulls", vn: "Gia súc (bò)", syn: "bovines", ipa: "/ˈkætl/" },
+        { w: "eventually", lvl: "b2", en: "In the end", vn: "Cuối cùng", syn: "ultimately", ipa: "/ɪˈventʃuəli/" },
+        { w: "oxen", lvl: "b2", en: "Draught cattle", vn: "Bò kéo", syn: "bullocks", ipa: "/ˈɒksən/" },
+        { w: "ploughing", lvl: "b2", en: "Turning soil", vn: "Cày", syn: "tilling", ipa: "/ˈplaʊɪŋ/" },
+        { w: "enabled", lvl: "b2", en: "Made possible", vn: "Cho phép", syn: "allowed", ipa: "/ɪˈneɪbld/" },
+        { w: "surplus", lvl: "b2", en: "Excess amount", vn: "Thặng dư", syn: "excess", ipa: "/ˈsɜːpləs/" },
+        { w: "swapped", lvl: "b2", en: "Exchanged", vn: "Trao đổi", syn: "traded", ipa: "/swɒpt/" },
+        { w: "exchange", lvl: "b2", en: "Trade", vn: "Trao đổi", syn: "barter", ipa: "/ɪksˈtʃeɪndʒ/" },
+        { w: "in turn", lvl: "b2", en: "As a result", vn: "Lần lượt", syn: "consequently", ipa: "phrase" },
+        { w: "nomadic", lvl: "b2", en: "Wandering", vn: "Du mục", syn: "itinerant", ipa: "/nəʊˈmædɪk/" },
+        { w: "fields", lvl: "b1", en: "Farmland", vn: "Cánh đồng", syn: "pastures", ipa: "/fiːldz/" },
+        { w: "establishment", lvl: "b2", en: "Creation", vn: "Sự thành lập", syn: "foundation", ipa: "/ɪˈstæblɪʃmənt/" },
+        { w: "permanent", lvl: "b2", en: "Lasting", vn: "Vĩnh viễn", syn: "enduring", ipa: "/ˈpɜːmənənt/" },
+        { w: "emerged", lvl: "b2", en: "Appeared", vn: "Nổi lên", syn: "surfaced", ipa: "/iˈmɜːdʒd/" },
+        { w: "entire", lvl: "b2", en: "Whole", vn: "Toàn bộ", syn: "total", ipa: "/ɪnˈtaɪər/" },
+        { w: "civilisations", lvl: "b2", en: "Advanced societies", vn: "Nền văn minh", syn: "cultures", ipa: "/ˌsɪvəlaɪˈzeɪʃənz/" },
+        { w: "arose", lvl: "b2", en: "Came into being", vn: "Phát sinh", syn: "emerged", ipa: "/əˈrəʊz/" },
+        { w: "plots", lvl: "b1", en: "Small land areas", vn: "Mảnh đất", syn: "parcels", ipa: "/plɒts/" },
+        { w: "tools", lvl: "b1", en: "Implements", vn: "Công cụ", syn: "instruments", ipa: "/tuːlz/" },
+        { w: "bone", lvl: "b1", en: "Skeletal material", vn: "Xương", syn: "osseous", ipa: "/bəʊn/" },
+        { w: "stone", lvl: "b1", en: "Rock", vn: "Đá", syn: "rock", ipa: "/stəʊn/" },
+        { w: "bronze", lvl: "b1", en: "Alloy", vn: "Đồng thau", syn: "metal", ipa: "/brɒnz/" },
+        { w: "iron", lvl: "b1", en: "Strong metal", vn: "Sắt", syn: "ferrous", ipa: "/ˈaɪən/" },
+        { w: "irrigation", lvl: "b2", en: "Water supply", vn: "Thủy lợi", syn: "watering", ipa: "/ˌɪrɪˈɡeɪʃən/" },
+        { w: "channeling", lvl: "b2", en: "Directing water", vn: "Dẫn nước", syn: "conveying", ipa: "/ˈtʃænəlɪŋ/" },
+        { w: "water", lvl: "b1", en: "Liquid", vn: "Nước", syn: "H2O", ipa: "/ˈwɔːtər/" },
+        { w: "streams", lvl: "b1", en: "Small rivers", vn: "Suối", syn: "brooks", ipa: "/striːmz/" },
+        { w: "settle", lvl: "b2", en: "Live permanently", vn: "Định cư", syn: "reside", ipa: "/ˈsetl/" },
+        { w: "large-scale irrigation systems", lvl: "b2", en: "Major watering networks", vn: "Hệ thống thủy lợi lớn", syn: "complex systems", ipa: "phrase" },
+        { w: "adopted", lvl: "b2", en: "Took up", vn: "Áp dụng", syn: "embraced", ipa: "/əˈdɒptɪd/" },
+        { w: "conquered", lvl: "b2", en: "Defeated", vn: "Chinh phục", syn: "subdued", ipa: "/ˈkɒŋkəd/" },
+        { w: "manuals", lvl: "b2", en: "Handbooks", vn: "Sách hướng dẫn", syn: "guides", ipa: "/ˈmænjuəlz/" },
+        { w: "preserve", lvl: "b2", en: "Maintain", vn: "Bảo tồn", syn: "conserve", ipa: "/prɪˈzɜːv/" },
+        { w: "fertility", lvl: "b2", en: "Richness", vn: "Độ màu mỡ", syn: "productiveness", ipa: "/fəˈtɪləti/" },
+        { w: "fallow", lvl: "b2", en: "Left unplanted", vn: "Bỏ hoang", syn: "idle", ipa: "/ˈfæləʊ/" },
+        { w: "medieval", lvl: "b2", en: "Middle Ages", vn: "Trung cổ", syn: "gothic", ipa: "/ˌmediˈiːvəl/" },
+        { w: "varieties", lvl: "b2", en: "Types", vn: "Giống loài", syn: "kinds", ipa: "/vəˈraɪətiz/" },
+        { w: "maize", lvl: "b1", en: "Corn", vn: "Ngô", syn: "corn", ipa: "/meɪz/" },
+        { w: "staple", lvl: "b2", en: "Basic food", vn: "Lương thực chính", syn: "essential", ipa: "/ˈsteɪpl/" },
+        { w: "integral", lvl: "b2", en: "Essential", vn: "Không thể thiếu", syn: "fundamental", ipa: "/ˈɪntɪɡrəl/" },
+        { w: "major", lvl: "b2", en: "Important, significant", vn: "Lớn, chủ yếu", syn: "significant, key", ipa: "/ˈmeɪdʒər/" },
+        { w: "horse-drawn seed drill", lvl: "b2", en: "A machine pulled by horses to plant seeds in rows", vn: "Máy gieo hạt do ngựa kéo", syn: "seed planter", ipa: "phrase" },
+        { w: "sowed", lvl: "b1", en: "Planted seeds in the ground", vn: "Gieo hạt", syn: "planted, seeded", ipa: "/səʊd/" },
+        { w: "holes", lvl: "b1", en: "Openings or cavities", vn: "Lỗ, hốc", syn: "cavities, pits", ipa: "/həʊlz/" },
+        { w: "dropped", lvl: "b1", en: "Let fall", vn: "Thả, rơi", syn: "deposited, placed", ipa: "/drɒpt/" },
+        { w: "efficiency", lvl: "b2", en: "Productivity with minimum waste", vn: "Hiệu quả", syn: "productivity, effectiveness", ipa: "/ɪˈfɪʃənsi/" },
+        { w: "seed drilling", lvl: "b2", en: "Method of planting seeds using a drill", vn: "Phương pháp gieo hạt bằng máy khoan hạt", syn: "mechanical sowing", ipa: "phrase" },
+        { w: "selectively", lvl: "b2", en: "In a way that involves choosing carefully", vn: "Một cách có chọn lọc", syn: "discriminately, purposely", ipa: "/sɪˈlektɪvli/" },
+        { w: "desirable qualities", lvl: "b2", en: "Characteristics that are wanted or beneficial", vn: "Phẩm chất mong muốn", syn: "favourable traits", ipa: "phrase" },
+        { w: "herds", lvl: "b2", en: "Groups of animals", vn: "Đàn (gia súc)", syn: "flocks, groups", ipa: "/hɜːdz/" },
+        { w: "coarse", lvl: "b2", en: "Rough in texture", vn: "Thô, ráp", syn: "rough, harsh", ipa: "/kɔːs/" },
+        { w: "genetics", lvl: "b2", en: "Study of heredity", vn: "Di truyền học", syn: "hereditary science", ipa: "/dʒəˈnetɪks/" },
+        { w: "breakthrough", lvl: "c1", en: "Major discovery", vn: "Đột phá", syn: "advance", ipa: "/ˈbreɪkθruː/" },
+        { w: "fertiliser", lvl: "b2", en: "Substance for soil", vn: "Phân bón", syn: "nutrient", ipa: "/ˈfɜːtəlaɪzər/" },
+        { w: "replenish", lvl: "b2", en: "Refill", vn: "Bổ sung", syn: "restore", ipa: "/rɪˈplenɪʃ/" },
+        { w: "manufacture", lvl: "b2", en: "Production", vn: "Sản xuất", syn: "fabrication", ipa: "/ˌmænjuˈfæktʃər/" },
+        { w: "monk", lvl: "b1", en: "a member of a religious community of men", vn: "thầy tu, tu sĩ", syn: "friar, brother", ipa: "/mʌŋk/", context: "a monk and science teacher by the name of Gregor Mendel" },
+        { w: "heredity", lvl: "c1", en: "the passing of characteristics from parents to offspring", vn: "tính di truyền", syn: "inheritance, genetic transmission", ipa: "/həˈred.ə.ti/", context: "published his studies of heredity" },
+        { w: "traits", lvl: "b2", en: "particular characteristics or qualities", vn: "đặc điểm, đặc tính", syn: "characteristics, features, attributes", ipa: "/treɪts/", context: "how traits are passed from one generation of plants to the next" },
+        { w: "paved the way for", lvl: "c1", en: "made it possible for something to happen later", vn: "mở đường cho", syn: "made possible, laid the groundwork for", ipa: "phrase", context: "his experiments paved the way for the selective breeding of plants" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
